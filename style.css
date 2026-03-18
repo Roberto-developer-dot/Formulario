@@ -1,0 +1,95 @@
+:root {
+  --color-principal: #6366f1;
+  --color-error: #ef4444;
+  --color-exitoso: #22c55e;
+  --color-fondo: #abadb3;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  background: var(--color-fondo);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.contenedor-principal {
+  background: var(--color-principal);
+  padding: 5% 5%;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 350px;
+  color: white;
+}
+
+.datos-entrada {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: beige;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  color: var(--color-principal);
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+/* El truco: Estilos basados en la validez */
+input:focus {
+  outline: none;
+  border-color: var(--color-principal);
+}
+
+input:invalid:not(:placeholder-shown) {
+  border-color: var(--color-error);
+}
+
+.mensaje-error {
+  color: var(--color-error);
+  font-size: 0.75rem;
+  display: none;
+}
+
+input:invalid:not(:placeholder-shown) + .mensaje-error {
+  display: block;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  
+  background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease; /* agregada para mejor UX, opcional pero recomendada */
+}
+
+button:hover {
+  background: #4f46e5; /* un tono más oscuro de --color-principal (#6366f1) para hover */
+  transform: translateY(-1px); /* leve elevación al pasar el mouse */
+}
+
+/* Barra de nivel de seguridad (probablemente para mostrar fuerza de contraseña) */
+.nivel-seguridad {
+  height: 4px;
+  width: 0%;           /* empieza en 0 y se anima con JS */
+  background: var(--color-error);
+  margin-top: 5px;
+  transition: width 0.5s ease, background 0.4s ease;
+}

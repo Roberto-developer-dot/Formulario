@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>HTML</title>
+  
+  <!-- HTML -->
+  
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="contenedor-principal">
+    <form id="formulario-registro" novalidate>
+      <h2>Crea tu cuenta</h2>
+      
+      <div class="datos-entrada">
+        <label for="nombreusuario">Nombre de usuario</label>
+        <input type="text" id="nombreusuario" placeholder="RobertPro" required minlength="4">
+        <span class="mensaje-error">El usuario de tener como mínimo 4 caracteres</span>
+      </div>
+      
+      <div class="datos-entrada">
+        <label for="correo">Correo electrónico</label>
+        <input type="text" id="correo" placeholder="rmartinez@gmail.com" required />
+        <span class="mensaje-error">Ingresa un correo electrónico valido</span>
+      </div>
+      
+      <div class="datos-entrada">
+        <label for="contraseña">Contraseña</label>
+        <input type="text" id="contraseña" required pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$">
+        <span class="mensaje-error">Minimo 8 características incluyendo letras y numeros</span>
+        <div class="nivel-seguridad" id="nivelseguridad"></div>
+      </div>
+      
+      <button type="submit" id="botonenviar">Registrarme</button>
+    </form>
+  </div>
+  
+  <script src="main.js"></script>
+</body>
+</html>
